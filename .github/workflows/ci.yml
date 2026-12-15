@@ -109,8 +109,9 @@ jobs:
           ruby-version: '3.4'
           bundler-cache: true
       # --update fetches the advisory database, so a cached runner can't pass
-      # against stale advisories.
-      - run: bundle exec bundle-audit check --update
+      # against stale advisories. bundle-audit reads ./Gemfile.lock unless
+      # told otherwise, whatever BUNDLE_GEMFILE says.
+      - run: bundle exec bundle-audit check --update --gemfile-lock "${BUNDLE_GEMFILE:-Gemfile}.lock"
 
   secrets:
     name: Secret scanning
