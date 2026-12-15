@@ -100,6 +100,8 @@ jobs:
         gemfile: ['', gemfiles/faraday_floor.gemfile]
     env:
       BUNDLE_GEMFILE: ${{ matrix.gemfile && format('{0}/{1}', github.workspace, matrix.gemfile) || '' }}
+      # Relative: bundle-audit joins --gemfile-lock to the working directory.
+      LOCKFILE: ${{ matrix.gemfile && format('{0}.lock', matrix.gemfile) || 'Gemfile.lock' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -111,7 +113,7 @@ jobs:
       # --update fetches the advisory database, so a cached runner can't pass
       # against stale advisories. bundle-audit reads ./Gemfile.lock unless
       # told otherwise, whatever BUNDLE_GEMFILE says.
-      - run: bundle exec bundle-audit check --update --gemfile-lock "${BUNDLE_GEMFILE:-Gemfile}.lock"
+      - run: bundle exec bundle-audit check --update --gemfile-lock "$LOCKFILE"
 
   secrets:
     name: Secret scanning
