@@ -1,11 +1,9 @@
 # frozen_string_literal: true
 
 # The lowest Faraday the gemspec admits, so CI proves the floor and not only
-# the latest release. Faraday 2.14.3 passes JSON.parse its options
-# positionally, which json 3 refuses, so json stays on 2.x here.
+# the latest release.
 source 'https://rubygems.org'
 
 gemspec path: '..'
 
-gem 'faraday', '2.14.3'
-gem 'json', '< 3'
+gem 'faraday', '2.15.0'

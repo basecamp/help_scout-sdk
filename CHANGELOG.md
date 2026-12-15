@@ -6,8 +6,9 @@ Security:
   `#update_tags`, `Customer#update_email`) use only the link's path, joined to
   the API base, and `HelpScout::API` refuses any request that would resolve off
   the API origin, so the bearer token is never sent to another host.
-* Requires Faraday 2.14.3 or later (GHSA-33mh-2634-fwr2, GHSA-5rv5-xj5j-3484,
-  GHSA-98m9-hrrm-r99r).
+* Requires Faraday 2.15.0 or later: past GHSA-33mh-2634-fwr2,
+  GHSA-5rv5-xj5j-3484 and GHSA-98m9-hrrm-r99r (fixed by 2.14.3), and the
+  first release whose JSON middleware works with json 3.
 * IDs interpolated into request paths are percent-encoded as one segment;
   `.`, `..` and empty IDs raise `ArgumentError`.
 * The default token cache key is scoped to the app id and API base URL. A

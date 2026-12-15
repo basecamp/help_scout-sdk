@@ -272,7 +272,13 @@ RSpec.describe 'Request hardening' do
 
     it 'requires a Faraday past the host-override and nested-params advisories' do
       expect(requirement).not_to be_satisfied_by(Gem::Version.new('2.14.2'))
-      expect(requirement).to be_satisfied_by(Gem::Version.new('2.14.3'))
+    end
+
+    # 2.14.3 passes JSON.parse its options positionally, which json 3 refuses,
+    # so every JSON response raises Faraday::ParsingError.
+    it 'requires a Faraday whose JSON middleware works with json 3' do
+      expect(requirement).not_to be_satisfied_by(Gem::Version.new('2.14.3'))
+      expect(requirement).to be_satisfied_by(Gem::Version.new('2.15.0'))
     end
   end
 end
