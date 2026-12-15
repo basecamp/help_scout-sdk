@@ -27,11 +27,11 @@ module HelpScout
       private
 
       def create_path(conversation_id, thread_type)
-        "conversations/#{conversation_id}/#{thread_type}"
+        "conversations/#{HelpScout::Util.path_segment(conversation_id)}/#{HelpScout::Util.path_segment(thread_type)}"
       end
 
       def list_path(conversation_id)
-        "conversations/#{conversation_id}/threads"
+        "conversations/#{HelpScout::Util.path_segment(conversation_id)}/threads"
       end
     end
 
@@ -74,7 +74,9 @@ module HelpScout
     end
 
     def update(operation, path, value = nil)
-      update_path = "conversations/#{conversation_id}/threads/#{id}"
+      update_path = [
+        'conversations', conversation_id, 'threads', id
+      ].map { |part| HelpScout::Util.path_segment(part) }.join('/')
       HelpScout.api.patch(update_path, op: operation, path: path, value: value)
       true
     end

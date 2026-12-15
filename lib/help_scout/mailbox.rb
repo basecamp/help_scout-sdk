@@ -37,7 +37,7 @@ module HelpScout
     private
 
     def fields_path
-      hrefs[:fields]
+      HelpScout::Util.href_path(hrefs[:fields])
     end
   end
 end

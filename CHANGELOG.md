@@ -1,4 +1,21 @@
-### master (unreleased)
+### next (unreleased)
+
+Security:
+
+* Requests to a server-supplied link (`Mailbox#fields`, `Conversation#update`,
+  `#update_tags`, `Customer#update_email`) use only the link's path, joined to
+  the API base, and `HelpScout::API` refuses any request that would resolve off
+  the API origin, so the bearer token is never sent to another host.
+* Requires Faraday 2.14.3 or later (GHSA-33mh-2634-fwr2, GHSA-5rv5-xj5j-3484,
+  GHSA-98m9-hrrm-r99r).
+* IDs interpolated into request paths are percent-encoded as one segment;
+  `.`, `..` and empty IDs raise `ArgumentError`.
+* The default token cache key is scoped to the app id and API base URL. A
+  previously cached token under `help_scout_token_cache` is no longer read.
+* Error messages built from response bodies are cut to 500 bytes, with the
+  current access token and app secret redacted. A non-JSON error body no
+  longer raises `NoMethodError`.
+* `AccessToken#inspect` no longer shows the token.
 
 ## 3.0.0 / 2024-03-14
 
