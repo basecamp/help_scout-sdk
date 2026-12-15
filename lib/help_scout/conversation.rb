@@ -18,7 +18,7 @@ module HelpScout
       end
 
       def list_path(mailbox_id)
-        "#{base_path}?mailbox=#{mailbox_id}"
+        "#{base_path}?#{URI.encode_www_form(mailbox: mailbox_id.to_s)}"
       end
     end
 
@@ -65,14 +65,14 @@ module HelpScout
     end
 
     def update(operation, path, value = nil)
-      update_path = URI.parse(hrefs[:self]).path
+      update_path = HelpScout::Util.href_path(hrefs[:self])
       HelpScout.api.patch(update_path, op: operation, path: path, value: value)
       true
     end
 
     def update_tags(new_tags = nil)
       new_tags ||= []
-      tags_path = URI.parse(hrefs[:self]).path + '/tags'
+      tags_path = "#{HelpScout::Util.href_path(hrefs[:self])}/tags"
       HelpScout.api.put(tags_path, tags: new_tags)
       true
     end

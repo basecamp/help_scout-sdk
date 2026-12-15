@@ -38,18 +38,19 @@ def valid_access_token
   file_fixture('access_token.json')
 end
 
+# Runs the block on a copy of the configuration and puts the original back,
+# whatever the block does. Writing back what each getter returned would pin
+# token_cache_key, which computes its default while unset.
+# (HelpScout.configuration= writes an ivar the reader never reads, so the
+# copy goes in by the reader's own ivar.)
 def with_config(new_configs = {})
-  old_values = {}
-
-  new_configs.each do |getter, new_value|
-    setter = "#{getter}="
-    old_values[setter] = HelpScout.configuration.public_send(getter)
-    HelpScout.configuration.public_send(setter, new_value)
-  end
+  saved = HelpScout.configuration
+  HelpScout.instance_variable_set(:@_configuration, saved.dup)
+  new_configs.each { |name, value| HelpScout.configuration.public_send("#{name}=", value) }
 
   yield if block_given?
-
-  old_values.each { |setter, old_value| HelpScout.configuration.public_send(setter, old_value) }
+ensure
+  HelpScout.instance_variable_set(:@_configuration, saved)
 end
 
 HelpScout.configure do |config|
@@ -62,7 +63,8 @@ HelpScout.api.access_token = ENV.fetch('HELP_SCOUT_ACCESS_TOKEN', 'bogustoken')
 VCR.configure do |config|
   config.cassette_library_dir = 'spec/cassettes'
   config.hook_into :webmock
-  config.default_cassette_options = { record: :once }
+  # CI never records: a missing cassette fails instead of reaching the network.
+  config.default_cassette_options = { record: ENV['CI'] ? :none : :once }
   config.configure_rspec_metadata!
 
   config.filter_sensitive_data('<HELP_SCOUT_ACCESS_TOKEN>') { HelpScout.access_token&.value }

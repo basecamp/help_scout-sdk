@@ -49,7 +49,7 @@ module HelpScout
     end
 
     def update_email(email_id, new_email, type: :other)
-      email_path = "#{URI.parse(hrefs[:self]).path}/emails/#{email_id}"
+      email_path = "#{HelpScout::Util.href_path(hrefs[:self])}/emails/#{HelpScout::Util.path_segment(email_id)}"
       HelpScout.api.put(email_path, { type: type, value: new_email })
       true
     end

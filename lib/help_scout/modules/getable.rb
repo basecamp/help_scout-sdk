@@ -9,7 +9,7 @@ module HelpScout
     private
 
     def get_path(id)
-      "#{base_path}/#{id}"
+      "#{base_path}/#{HelpScout::Util.path_segment(id)}"
     end
 
     def parse_item(response)

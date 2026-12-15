@@ -34,7 +34,29 @@ module HelpScout
 
       def parse_path(path_template, replacements)
         placeholders = Regexp.union(replacements.keys)
-        path_template.gsub(placeholders) { |match_text| replacements[match_text] }
+        path_template.gsub(placeholders) { |match_text| path_segment(replacements[match_text]) }
+      end
+
+      # Percent-encodes a value for use as one path segment, so an ID can't
+      # add segments, a query or a fragment. "." and ".." stay legal after
+      # encoding, and URI resolution would collapse them, so they're refused.
+      def path_segment(value)
+        segment = value.to_s
+        raise ArgumentError, "invalid path segment: #{segment.inspect}" if ['', '.', '..'].include?(segment)
+
+        segment.b.gsub(/[^A-Za-z0-9\-._~]/n) { |char| format('%%%<byte>02X', byte: char.ord) }
+      end
+
+      # The path of a server-supplied link, to be joined to the API base. Its
+      # scheme, host, port and query are dropped, so a link can't send the
+      # request, and its bearer token, anywhere but the configured base.
+      def href_path(href)
+        path = URI.parse(href.to_s).path.to_s
+        raise ArgumentError, "link has no path: #{href.inspect}" if path.empty?
+
+        path.sub(%r{\A/+}, '/')
+      rescue URI::Error
+        raise ArgumentError, "invalid link: #{href.inspect}"
       end
 
       def serialized_value(value, type)

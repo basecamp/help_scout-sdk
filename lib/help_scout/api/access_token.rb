@@ -43,6 +43,10 @@ module HelpScout
         }
       end
 
+      def inspect
+        "#<#{self.class.name} value=#{value.nil? ? 'nil' : '[REDACTED]'} expires_at=#{expires_at.inspect}>"
+      end
+
       def expired?
         return false unless expires_at
 

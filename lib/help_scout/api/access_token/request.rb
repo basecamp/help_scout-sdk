@@ -18,9 +18,13 @@ module HelpScout
 
           case http_response.status
           when 200 then AccessToken.new(Response.new(http_response).body)
-          when 429 then raise API::ThrottleLimitReached, http_response.body&.dig('error')
+          when 429 then raise API::ThrottleLimitReached, API.error_message(throttle_error(http_response.body))
           else raise API::InternalError, "unexpected response (status #{http_response.status})"
           end
+        end
+
+        def throttle_error(body)
+          body.is_a?(Hash) ? body['error'] : body
         end
 
         def token_request_params

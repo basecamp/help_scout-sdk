@@ -1,0 +1,6 @@
+# spec/fixtures/access_token.json is a 2019 upstream test fixture: a Help Scout
+# access token that expired two hours after it was issued.
+spec/fixtures/access_token.json:generic-api-key:3
+877bc770d07ffb0eef4ed84e3d1c7f0c0d7b4601:spec/fixtures/access_token.json:generic-api-key:3
+c7197e9384041f6dc1dafd854c52566b5c80a699:spec/fixtures/access_token.json:generic-api-key:3
+5a491b7147cf651498ad655b32ba9927b475710b:spec/fixtures/access_token.json:generic-api-key:3

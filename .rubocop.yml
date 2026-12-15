@@ -40,3 +40,9 @@ Metrics/CyclomaticComplexity:
 
 Gemspec/RequiredRubyVersion:
   Enabled: False
+
+# RuboCop 0.93 crashes in this cop on current parser releases ("undefined
+# method 'op_asgn_type?' for an instance of Array"), which fails the run.
+# Re-enable it with a RuboCop upgrade.
+Layout/BlockAlignment:
+  Enabled: False

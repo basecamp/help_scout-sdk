@@ -112,15 +112,17 @@ Since short-lived access tokens aren't likely to be embedded into environment va
 ```ruby
 HelpScout.configuration.token_cache = Rails.cache
 HelpScout.configuration.token_cache_key
-# => 'help_scout_token_cache'
+# => 'help_scout_token_cache:<SHA-256 of the app id and API base URL>'
 HelpScout.configuration.token_cache_key = 'my-own-key'
 ```
+
+The default key is scoped to the configured `app_id`, so two apps sharing one cache backend never read each other's token. A key you set is used as given; setting it to `nil` turns the cache off.
 
 With caching configured, whenever the gem attempts to create an access token, it will first attempt to read a value from the cache using the configured cache key. If it's a hit, the cached values will be used to create a new `AccessToken`. If it's a miss, then the gem will make a request to the Help Scout API to retrieve a new token, writing the token's details to the cache before returning the new token.
 
 ## Development
 
-After checking out the repo, run `bin/setup` to install dependencies. Then, run `rake spec` to run the tests. You can also run `bin/console` for an interactive prompt that will allow you to experiment.
+After checking out the repo, run `bin/setup` to install dependencies. Then, run `rake spec` to run the tests, or `rake ci` for the bundler-audit, RuboCop and spec run CI makes. The specs read placeholder credentials from the environment (see `.github/workflows/ci.yml`). You can also run `bin/console` for an interactive prompt that will allow you to experiment.
 
 To install this gem onto your local machine, run `bundle exec rake install`.
 
